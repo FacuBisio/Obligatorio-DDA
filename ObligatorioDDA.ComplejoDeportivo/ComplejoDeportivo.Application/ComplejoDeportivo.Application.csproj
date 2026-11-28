@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ComplejoDeportivo.DomainServices\ComplejoDeportivo.DomainServices.csproj" />
+    <ProjectReference Include="..\ComplejoDeportivo.Domain\ComplejoDeportivo.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
