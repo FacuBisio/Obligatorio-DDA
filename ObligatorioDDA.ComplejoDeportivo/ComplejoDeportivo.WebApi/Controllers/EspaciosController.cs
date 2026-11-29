@@ -20,10 +20,20 @@ namespace ComplejoDeportivo.WebApi.Controllers
 
         [HttpGet]
         public async Task<ActionResult<PaginadoDto<EspacioDto>>> Listar(
-            [FromQuery] int pagina = 1,
-            [FromQuery] int tamanioPagina = 10)
+    [FromQuery] int pagina = 1,
+    [FromQuery] int tamanioPagina = 10,
+    [FromQuery] string? nombre = null,
+    [FromQuery] bool? fueraDeServicio = null)
         {
-            return Ok(await _espacioService.ListarPaginado(pagina, tamanioPagina));
+            return Ok(await _espacioService.ListarPaginado(pagina, tamanioPagina, nombre, fueraDeServicio));
+        }
+
+        [HttpGet("{id:int}/disponibilidad")]
+        public async Task<ActionResult<DisponibilidadEspacioDto>> ConsultarDisponibilidad(
+            int id,
+            [FromQuery] DateTime fecha)
+        {
+            return Ok(await _espacioService.ConsultarDisponibilidad(id, fecha));
         }
 
         [HttpGet("{id:int}")]

@@ -35,13 +35,29 @@ namespace ComplejoDeportivo.Infrastructure.Repositorios
                 .FirstOrDefaultAsync(e => e.Id == id);
         }
 
-        public async Task<(List<Espacio> Items, int TotalRegistros)> ObtenerPaginado(int pagina, int tamanioPagina)
+        public async Task<(IReadOnlyList<Espacio> Items, int Total)> ObtenerPaginado(
+    int pagina,
+    int tamanioPagina,
+    string? nombre = null,
+    bool? fueraDeServicio = null)
         {
             var query = _context.Espacios
                 .Include(e => e.SubEspacios)
                 .AsQueryable();
 
+            if (!string.IsNullOrWhiteSpace(nombre))
+            {
+                var termino = nombre.Trim();
+                query = query.Where(e => e.Nombre.Contains(termino));
+            }
+
+            if (fueraDeServicio.HasValue)
+            {
+                query = query.Where(e => e.FueraDeServicio == fueraDeServicio.Value);
+            }
+
             var total = await query.CountAsync();
+
             var items = await query
                 .OrderBy(e => e.Id)
                 .Skip((pagina - 1) * tamanioPagina)

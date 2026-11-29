@@ -19,4 +19,19 @@
         public bool EsDividido { get; set; }
         public List<int> SubEspaciosIds { get; set; } = new();
     }
+
+    public record FranjaHorariaDto(
+        TimeSpan HoraInicio,
+        TimeSpan HoraFin,
+        bool Disponible,
+        string? MotivoNoDisponible
+    );
+
+    public record DisponibilidadEspacioDto(
+        int EspacioId,
+        string EspacioNombre,
+        DateTime Fecha,
+        bool FueraDeServicio,
+        IReadOnlyList<FranjaHorariaDto> Franjas
+    );
 }

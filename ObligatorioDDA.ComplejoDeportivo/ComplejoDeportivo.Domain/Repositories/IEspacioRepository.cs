@@ -6,7 +6,11 @@ namespace ComplejoDeportivo.Domain.Repositories
     {
         Task<Espacio?> ObtenerPorId(int id);
         Task<Espacio?> ObtenerConJerarquiaYReservas(int id, DateTime fecha);
-        Task<(List<Espacio> Items, int TotalRegistros)> ObtenerPaginado(int pagina, int tamanioPagina);
+        Task<(IReadOnlyList<Espacio> Items, int Total)> ObtenerPaginado(
+    int pagina,
+    int tamanioPagina,
+    string? nombre = null,
+    bool? fueraDeServicio = null);
         Task Guardar(Espacio espacio);
     }
 }
