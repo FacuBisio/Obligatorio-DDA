@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ComplejoDeportivo.Infrastru
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ComplejoDeportivo.WebApi", "ComplejoDeportivo.WebApi\ComplejoDeportivo.WebApi.csproj", "{5C3A5ECD-FE44-45B7-BB15-67A27C0DE06F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ComplejoDeportivo.Tests", "ComplejoDeportivo.Tests\ComplejoDeportivo.Tests.csproj", "{093069F6-776B-482C-976A-D3EC75D7124C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{5C3A5ECD-FE44-45B7-BB15-67A27C0DE06F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5C3A5ECD-FE44-45B7-BB15-67A27C0DE06F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5C3A5ECD-FE44-45B7-BB15-67A27C0DE06F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{093069F6-776B-482C-976A-D3EC75D7124C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{093069F6-776B-482C-976A-D3EC75D7124C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{093069F6-776B-482C-976A-D3EC75D7124C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{093069F6-776B-482C-976A-D3EC75D7124C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
